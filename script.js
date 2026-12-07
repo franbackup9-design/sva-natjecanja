@@ -144,4 +144,36 @@ resetBtn.addEventListener("click", () => {
   prikaziNatjecanja();
 });
 
+// Učitavanje novosti iz novosti.json
+fetch('novosti.json')
+  .then(res => res.json())
+  .then(novosti => {
+    const kontejner = document.getElementById('novosti-lista');
+    if (!kontejner) return;
+    kontejner.innerHTML = novosti.map(n => `
+      <article class="novost-stavka">
+        <small class="novost-datum">${n.datum}</small>
+        <h3>${n.naslov}</h3>
+        <p>${n.tekst}</p>
+      </article>
+    `).join('');
+  })
+  .catch(() => {
+    const kontejner = document.getElementById('novosti-lista');
+    if (kontejner) kontejner.textContent = 'Trenutno nema novih obavijesti.';
+  });
+
+// Gumb za kopiranje e-mail adrese
+const btnKopiraj = document.getElementById('kopiraj-email');
+if (btnKopiraj) {
+  btnKopiraj.addEventListener('click', () => {
+    const email = btnKopiraj.dataset.email;
+    navigator.clipboard.writeText(email).then(() => {
+      const msg = document.getElementById('kopirano-poruka');
+      msg.textContent = 'E-mail adresa je kopirana u međuspremnik!';
+      setTimeout(() => msg.textContent = '', 3000);
+    });
+  });
+}
+
 ucitajPdfove();

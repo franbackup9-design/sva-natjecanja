@@ -69,14 +69,39 @@
       </div>
     </section>
 
-    <div class="results-meta">
-      <span id="resultsCount">Učitavanje...</span>
-      <button type="button" id="resetBtn" class="btn-reset">Poništi filtere</button>
-    </div>
+    <div class="main-layout">
+      <div class="content-column">
+        <div class="results-meta">
+          <span id="resultsCount">Učitavanje...</span>
+          <button type="button" id="resetBtn" class="btn-reset">Poništi filtere</button>
+        </div>
 
-    <section id="natjecanjaList" class="list-container">
-      <!-- Automatski prikaz datoteka -->
-    </section>
+        <section id="natjecanjaList" class="list-container">
+          <!-- Automatski prikaz datoteka -->
+        </section>
+      </div>
+
+      <aside class="sidebar">
+        <div class="info-kartica">
+          <h2>Novosti</h2>
+          <div id="novosti-lista">Učitavanje novosti...</div>
+        </div>
+
+        <div class="info-kartica">
+          <h2>Prigovori i prijedlozi</h2>
+          <p>Ako imate bilo kakva pitanja, prigovore, nova natjecanja i slično, slobodno mi pišite!</p>
+          <div class="kontakt-okvir">
+            <a href="mailto:svanatjecanja@gmail.com" class="btn-email">
+              Pošalji e-mail
+            </a>
+            <button type="button" id="kopiraj-email" class="btn-kopiraj" data-email="svanatjecanja@gmail.com">
+              Kopiraj adresu (svanatjecanja@gmail.com)
+            </button>
+          </div>
+          <span id="kopirano-poruka" class="kopirano-msg"></span>
+        </div>
+      </aside>
+    </div>
   </main>
 
   <footer class="container" style="margin-top: 3rem; padding: 1.5rem 0; border-top: 1px solid #e2e8f0; color: #64748b; font-size: 0.875rem; line-height: 1.6;">
@@ -90,6 +115,6 @@
     </p>
   </footer>
 
-  <script src="script.js?v=99"></script>
+  <script src="script.js?v=100"></script>
 </body>
 </html>

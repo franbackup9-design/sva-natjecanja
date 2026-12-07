@@ -226,3 +226,122 @@ body {
     text-align: center;
   }
 }
+
+/* Dvostupčani prikaz: lijevo zadaci, desno Novosti i Prigovori */
+.main-layout {
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: 24px;
+  align-items: start;
+}
+
+.sidebar {
+  position: sticky;
+  top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.info-kartica {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 18px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+}
+
+.info-kartica h2 {
+  margin: 0 0 10px 0;
+  font-size: 1.1rem;
+  color: #0f172a;
+}
+
+.info-kartica p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #475569;
+  line-height: 1.5;
+}
+
+.novost-stavka {
+  border-bottom: 1px solid #edf2f7;
+  padding: 10px 0;
+}
+
+.novost-stavka:first-child {
+  padding-top: 0;
+}
+
+.novost-stavka:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.novost-datum {
+  color: #64748b;
+  font-size: 0.8rem;
+}
+
+.novost-stavka h3 {
+  margin: 3px 0;
+  font-size: 0.95rem;
+  color: #1e293b;
+}
+
+.kontakt-okvir {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.btn-email, .btn-kopiraj {
+  padding: 9px 12px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  text-decoration: none;
+  text-align: center;
+  border: none;
+}
+
+.btn-email {
+  background: #2563eb;
+  color: #ffffff;
+}
+
+.btn-email:hover {
+  background: #1d4ed8;
+}
+
+.btn-kopiraj {
+  background: #f1f5f9;
+  color: #1e293b;
+  border: 1px solid #cbd5e1;
+}
+
+.btn-kopiraj:hover {
+  background: #e2e8f0;
+}
+
+.kopirano-msg {
+  display: block;
+  margin-top: 8px;
+  color: #16a34a;
+  font-size: 0.82rem;
+  font-weight: 500;
+}
+
+/* Na mobitelu stavi bočnu traku na vrh iznad popisa */
+@media (max-width: 850px) {
+  .main-layout {
+    grid-template-columns: 1fr;
+  }
+  .sidebar {
+    position: static;
+    order: -1;
+  }
+}
+
